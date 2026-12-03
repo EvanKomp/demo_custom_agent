@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="960" height="650" viewBox="0 0 960 650" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <g id="background" inkscape:groupmode="layer" inkscape:label="Background">
+    <rect x="0" y="0" width="960" height="650" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Left: ReAct agent -->
+  <g id="agent" inkscape:groupmode="layer" inkscape:label="ReAct agent">
+    <rect x="24" y="20" width="432" height="560" rx="12" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
+    <text x="240" y="54" font-size="22" font-weight="bold" text-anchor="middle" fill="#1A1A1A">ReAct agent</text>
+    <text x="240" y="80" font-size="15" text-anchor="middle" fill="#1A1A1A">The model decides the path.</text>
+
+    <rect x="140" y="102" width="200" height="40" rx="20" fill="#F2F2F2" stroke="#666666" stroke-width="2"/>
+    <text x="240" y="127" font-size="15" text-anchor="middle" fill="#1A1A1A">Any question</text>
+    <line x1="240" y1="142" x2="240" y2="166" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="80" y="170" width="140" height="70" rx="10" fill="#FDF0D5" stroke="#E69F00" stroke-width="3"/>
+    <text x="150" y="200" font-size="16" font-weight="bold" text-anchor="middle" fill="#1A1A1A">Model</text>
+    <text x="150" y="222" font-size="13" text-anchor="middle" fill="#1A1A1A">picks the next step</text>
+
+    <rect x="260" y="170" width="140" height="70" rx="10" fill="#DDEFFA" stroke="#56B4E9" stroke-width="3"/>
+    <text x="330" y="200" font-size="16" font-weight="bold" text-anchor="middle" fill="#1A1A1A">Tools</text>
+    <text x="330" y="222" font-size="13" text-anchor="middle" fill="#1A1A1A">whatever it asked for</text>
+
+    <line x1="220" y1="190" x2="256" y2="190" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="260" y1="222" x2="224" y2="222" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="240" y="262" font-size="13" text-anchor="middle" fill="#444444">repeat until it stops</text>
+
+    <line x1="150" y1="240" x2="150" y2="290" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="70" y="294" width="160" height="40" rx="20" fill="#F2F2F2" stroke="#666666" stroke-width="2"/>
+    <text x="150" y="319" font-size="15" text-anchor="middle" fill="#1A1A1A">An answer</text>
+
+    <text x="48" y="376" font-size="15" fill="#1A1A1A">+ Handles requests nobody planned for</text>
+    <text x="48" y="404" font-size="15" fill="#1A1A1A">- Path, length, and cost vary run to run</text>
+    <text x="48" y="432" font-size="15" fill="#1A1A1A">- Hard to test or compare at scale</text>
+    <text x="48" y="520" font-size="15" font-weight="bold" fill="#1A1A1A">Already built for you:</text>
+    <text x="48" y="546" font-size="15" fill="#1A1A1A">Claude Code, Copilot, and others</text>
+  </g>
+
+  <!-- Right: LLM-enabled pipeline -->
+  <g id="pipeline" inkscape:groupmode="layer" inkscape:label="LLM-enabled pipeline">
+    <rect x="480" y="20" width="456" height="560" rx="12" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
+    <text x="708" y="54" font-size="22" font-weight="bold" text-anchor="middle" fill="#1A1A1A">LLM-enabled pipeline</text>
+    <text x="708" y="80" font-size="15" text-anchor="middle" fill="#1A1A1A">The algorithm decides the path.</text>
+    <text x="708" y="100" font-size="15" text-anchor="middle" fill="#1A1A1A">The model does the steps code could not.</text>
+
+    <!-- Rows in -->
+    <rect x="504" y="122" width="96" height="40" rx="6" fill="#E3F4EE" stroke="#009E73" stroke-width="2"/>
+    <text x="552" y="147" font-size="14" text-anchor="middle" fill="#1A1A1A">Rows in</text>
+    <line x1="600" y1="142" x2="618" y2="142" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 1: code -->
+    <rect x="622" y="122" width="290" height="40" rx="8" fill="#DDEFFA" stroke="#56B4E9" stroke-width="2.5"/>
+    <text x="634" y="147" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">Code:</tspan> load and clean the record</text>
+    <line x1="767" y1="162" x2="767" y2="188" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 2: LLM -->
+    <rect x="622" y="192" width="290" height="40" rx="8" fill="#FDF0D5" stroke="#E69F00" stroke-width="2.5"/>
+    <text x="634" y="217" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">LLM:</tspan> pull fields out of free text</text>
+    <line x1="767" y1="232" x2="767" y2="258" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 3: code check -->
+    <rect x="622" y="262" width="290" height="40" rx="8" fill="#DDEFFA" stroke="#56B4E9" stroke-width="2.5"/>
+    <text x="634" y="287" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">Code:</tspan> check them against a schema</text>
+    <line x1="767" y1="302" x2="767" y2="328" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 4: bounded agent loop -->
+    <rect x="622" y="332" width="290" height="40" rx="8" fill="#FDF0D5" stroke="#E69F00" stroke-width="2.5"/>
+    <text x="634" y="357" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">LLM + tools:</tspan> a short agent loop</text>
+    <line x1="767" y1="372" x2="767" y2="398" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 5: code compute -->
+    <rect x="622" y="402" width="290" height="40" rx="8" fill="#DDEFFA" stroke="#56B4E9" stroke-width="2.5"/>
+    <text x="634" y="427" font-size="14" fill="#1A1A1A"><tspan font-weight="bold">Code:</tspan> compute, score, save</text>
+    <line x1="622" y1="422" x2="604" y2="422" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+
+
+    <!-- For each row -->
+    <line x1="552" y1="166" x2="552" y2="398" stroke="#009E73" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="566" y="286" font-size="13" fill="#1A1A1A" transform="rotate(-90 566 286)" text-anchor="middle">for each row</text>
+    <!-- Rows out -->
+    <rect x="504" y="402" width="96" height="40" rx="6" fill="#E3F4EE" stroke="#009E73" stroke-width="2"/>
+    <text x="552" y="420" font-size="13" text-anchor="middle" fill="#1A1A1A">Rows out</text>
+    <text x="552" y="436" font-size="13" text-anchor="middle" fill="#1A1A1A">+ metrics</text>
+
+    <text x="504" y="482" font-size="15" fill="#1A1A1A">+ Same steps for every row: testable</text>
+    <text x="504" y="508" font-size="15" fill="#1A1A1A">+ Every LLM output is typed and checked</text>
+    <text x="504" y="534" font-size="15" fill="#1A1A1A">+ Cost and accuracy measured per row</text>
+    <text x="504" y="560" font-size="13" fill="#444444">Built for your problem. This is where building your own pays off.</text>
+  </g>
+
+  <g id="legend" inkscape:groupmode="layer" inkscape:label="Legend">
+    <rect x="160" y="602" width="22" height="22" rx="4" fill="#FDF0D5" stroke="#E69F00" stroke-width="2.5"/>
+    <text x="190" y="619" font-size="15" fill="#1A1A1A">LLM step</text>
+    <rect x="300" y="602" width="22" height="22" rx="4" fill="#DDEFFA" stroke="#56B4E9" stroke-width="2.5"/>
+    <text x="330" y="619" font-size="15" fill="#1A1A1A">Code step (same input, same output)</text>
+    <rect x="610" y="602" width="22" height="22" rx="4" fill="#E3F4EE" stroke="#009E73" stroke-width="2"/>
+    <text x="640" y="619" font-size="15" fill="#1A1A1A">Structured data</text>
+  </g>
+</svg>

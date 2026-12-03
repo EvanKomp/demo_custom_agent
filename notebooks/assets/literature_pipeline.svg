@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="960" height="580" viewBox="0 0 960 580" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <g id="background" inkscape:groupmode="layer" inkscape:label="Background">
+    <rect x="0" y="0" width="960" height="580" fill="#FFFFFF"/>
+  </g>
+
+  <g id="title" inkscape:groupmode="layer" inkscape:label="Title">
+    <text x="480" y="40" font-size="21" font-weight="bold" text-anchor="middle" fill="#1A1A1A">Pipeline: papers to a table of measured vs predicted growth</text>
+    <text x="480" y="66" font-size="15" text-anchor="middle" fill="#1A1A1A">One model call per excerpt. Code checks and computes everything else.</text>
+  </g>
+
+  <g id="nodes" inkscape:groupmode="layer" inkscape:label="Nodes">
+    <!-- Excerpt (data) -->
+    <rect x="20" y="130" width="150" height="110" rx="10" fill="#E3F4EE" stroke="#009E73" stroke-width="3"/>
+    <text x="34" y="154" font-size="12" font-weight="bold" fill="#5A5A5A">INPUT</text>
+    <text x="34" y="180" font-size="18" font-weight="bold" fill="#1A1A1A">Excerpt</text>
+    <text x="34" y="204" font-size="13" fill="#1A1A1A">A paragraph from</text>
+    <text x="34" y="222" font-size="13" fill="#1A1A1A">a paper + citation</text>
+
+    <!-- Extract (LLM) -->
+    <rect x="200" y="130" width="180" height="110" rx="10" fill="#FDF0D5" stroke="#E69F00" stroke-width="3"/>
+    <text x="214" y="154" font-size="12" font-weight="bold" fill="#5A5A5A">LLM</text>
+    <text x="214" y="180" font-size="18" font-weight="bold" fill="#1A1A1A">Extract</text>
+    <text x="214" y="204" font-size="13" fill="#1A1A1A">Fill a fixed schema:</text>
+    <text x="214" y="222" font-size="13" fill="#1A1A1A">genes, growth, quotes</text>
+
+    <!-- Check (code) -->
+    <rect x="410" y="130" width="160" height="110" rx="10" fill="#DDEFFA" stroke="#56B4E9" stroke-width="3"/>
+    <text x="424" y="154" font-size="12" font-weight="bold" fill="#5A5A5A">CODE</text>
+    <text x="424" y="180" font-size="18" font-weight="bold" fill="#1A1A1A">Check</text>
+    <text x="424" y="204" font-size="13" fill="#1A1A1A">Each quote must be</text>
+    <text x="424" y="222" font-size="13" fill="#1A1A1A">in the excerpt</text>
+
+    <!-- Router -->
+    <polygon points="650,135 712,185 650,235 588,185" fill="#F5E4EE" stroke="#CC79A7" stroke-width="3"/>
+    <text x="650" y="181" font-size="15" font-weight="bold" text-anchor="middle" fill="#1A1A1A">Router</text>
+    <text x="650" y="199" font-size="12" text-anchor="middle" fill="#1A1A1A">in scope?</text>
+
+    <!-- Predict (code) -->
+    <rect x="750" y="100" width="190" height="150" rx="10" fill="#DDEFFA" stroke="#56B4E9" stroke-width="3"/>
+    <text x="764" y="124" font-size="12" font-weight="bold" fill="#5A5A5A">CODE</text>
+    <text x="764" y="150" font-size="18" font-weight="bold" fill="#1A1A1A">Predict</text>
+    <text x="764" y="174" font-size="13" fill="#1A1A1A">Genes to reactions</text>
+    <text x="764" y="192" font-size="13" fill="#1A1A1A">(the model's gene rules),</text>
+    <text x="764" y="210" font-size="13" fill="#1A1A1A">FBA with Copilot's tool,</text>
+    <text x="764" y="228" font-size="13" fill="#1A1A1A">compare to measured</text>
+
+    <!-- Skip (code) -->
+    <rect x="575" y="290" width="150" height="90" rx="10" fill="#DDEFFA" stroke="#56B4E9" stroke-width="3"/>
+    <text x="589" y="314" font-size="12" font-weight="bold" fill="#5A5A5A">CODE</text>
+    <text x="589" y="340" font-size="18" font-weight="bold" fill="#1A1A1A">Skip</text>
+    <text x="589" y="364" font-size="13" fill="#1A1A1A">Record the reason</text>
+
+    <!-- Results table (data) -->
+    <rect x="330" y="420" width="610" height="70" rx="10" fill="#E3F4EE" stroke="#009E73" stroke-width="3"/>
+    <text x="635" y="448" font-size="18" font-weight="bold" text-anchor="middle" fill="#1A1A1A">Results table</text>
+    <text x="635" y="472" font-size="13" text-anchor="middle" fill="#1A1A1A">One row per strain: genes, measured and predicted % of wild type, agree?, cost</text>
+
+    <!-- Loop note -->
+    <text x="20" y="290" font-size="14" fill="#444444">Runs once for each excerpt.</text>
+    <text x="20" y="312" font-size="14" fill="#444444">No memory between rows.</text>
+    <text x="20" y="334" font-size="14" fill="#444444">Cost: one model call per row.</text>
+  </g>
+
+  <g id="edges" inkscape:groupmode="layer" inkscape:label="Edges">
+    <line x1="170" y1="185" x2="196" y2="185" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="380" y1="185" x2="406" y2="185" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="570" y1="185" x2="584" y2="185" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="712" y1="185" x2="746" y2="185" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="729" y="177" font-size="13" text-anchor="middle" fill="#1A1A1A">yes</text>
+    <line x1="650" y1="235" x2="650" y2="286" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="660" y="266" font-size="13" fill="#1A1A1A">no</text>
+    <line x1="845" y1="250" x2="845" y2="416" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="650" y1="380" x2="650" y2="416" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+
+  <g id="legend" inkscape:groupmode="layer" inkscape:label="Legend">
+    <rect x="120" y="530" width="22" height="22" rx="4" fill="#FDF0D5" stroke="#E69F00" stroke-width="2.5"/>
+    <text x="150" y="547" font-size="15" fill="#1A1A1A">LLM node</text>
+    <rect x="270" y="530" width="22" height="22" rx="4" fill="#DDEFFA" stroke="#56B4E9" stroke-width="2.5"/>
+    <text x="300" y="547" font-size="15" fill="#1A1A1A">Code node</text>
+    <polygon points="441,530 452,541 441,552 430,541" fill="#F5E4EE" stroke="#CC79A7" stroke-width="2.5"/>
+    <text x="462" y="547" font-size="15" fill="#1A1A1A">Conditional edge</text>
+    <rect x="630" y="530" width="22" height="22" rx="4" fill="#E3F4EE" stroke="#009E73" stroke-width="2.5"/>
+    <text x="660" y="547" font-size="15" fill="#1A1A1A">Data</text>
+  </g>
+</svg>

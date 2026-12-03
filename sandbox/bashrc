@@ -1,0 +1,15 @@
+# Minimal interactive shell for the Claude Code sandbox (notebook 00).
+# Loaded by scripts/sandbox.sh with `bash --noprofile --rcfile`, so no user profile or aliases apply.
+# scripts/sandbox.sh sets SANDBOX_REPO, SANDBOX_ENV_BIN, and SANDBOX_CLAUDE_BIN before starting this shell.
+
+: "${SANDBOX_REPO:?not set; start this shell with scripts/sandbox.sh shell}"
+: "${SANDBOX_ENV_BIN:?not set; start this shell with scripts/sandbox.sh shell}"
+: "${SANDBOX_CLAUDE_BIN:?not set; start this shell with scripts/sandbox.sh shell}"
+
+export PATH="$SANDBOX_ENV_BIN:$SANDBOX_CLAUDE_BIN:/usr/bin:/bin:/usr/sbin:/sbin"
+export CLAUDE_CONFIG_DIR="$SANDBOX_REPO/.sandbox-claude"
+export GIT_CONFIG_GLOBAL="$SANDBOX_REPO/sandbox/gitconfig"
+export PS1='\[\e[1m\]sandbox\[\e[0m\] \W $ '
+
+# --strict-mcp-config: load no MCP servers, including the claude.ai connectors tied to the account.
+claude() { command claude --strict-mcp-config "$@"; }

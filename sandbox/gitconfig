@@ -1,0 +1,10 @@
+# Git config for sandbox runs, used instead of the presenter's ~/.gitconfig.
+[user]
+	name = Seminar Sandbox
+	email = sandbox@localhost
+[commit]
+	gpgsign = false
+[init]
+	defaultBranch = main
+[core]
+	pager = cat

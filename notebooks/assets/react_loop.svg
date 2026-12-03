@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="960" height="540" viewBox="0 0 960 540" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <g id="background" inkscape:groupmode="layer" inkscape:label="Background">
+    <rect x="0" y="0" width="960" height="540" fill="#FFFFFF"/>
+  </g>
+
+  <g id="loop" inkscape:groupmode="layer" inkscape:label="Loop">
+    <!-- User question -->
+    <rect x="95" y="28" width="200" height="44" rx="22" fill="#F2F2F2" stroke="#666666" stroke-width="2"/>
+    <text x="195" y="56" font-size="16" text-anchor="middle" fill="#1A1A1A">User question</text>
+    <line x1="195" y1="72" x2="195" y2="116" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Agent node (orange) -->
+    <rect x="65" y="120" width="260" height="100" rx="10" fill="#FDF0D5" stroke="#E69F00" stroke-width="3"/>
+    <text x="195" y="150" font-size="18" font-weight="bold" text-anchor="middle" fill="#1A1A1A">Agent node</text>
+    <text x="195" y="174" font-size="14" text-anchor="middle" fill="#1A1A1A">One model call.</text>
+    <text x="195" y="194" font-size="14" text-anchor="middle" fill="#1A1A1A">In: messages + tool schemas.</text>
+    <text x="195" y="212" font-size="14" text-anchor="middle" fill="#1A1A1A">Out: a reply.</text>
+    <line x1="195" y1="220" x2="195" y2="252" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Router (purple diamond) -->
+    <polygon points="195,256 285,304 195,352 105,304" fill="#F5E4EE" stroke="#CC79A7" stroke-width="3"/>
+    <text x="195" y="300" font-size="18" font-weight="bold" text-anchor="middle" fill="#1A1A1A">Router</text>
+    <text x="195" y="320" font-size="14" text-anchor="middle" fill="#1A1A1A">tool calls?</text>
+
+    <!-- Router to tool node -->
+    <line x1="285" y1="304" x2="396" y2="304" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="340" y="292" font-size="14" text-anchor="middle" fill="#1A1A1A">yes</text>
+
+    <!-- Tool node (sky blue) -->
+    <rect x="400" y="254" width="210" height="100" rx="10" fill="#DDEFFA" stroke="#56B4E9" stroke-width="3"/>
+    <text x="505" y="284" font-size="18" font-weight="bold" text-anchor="middle" fill="#1A1A1A">Tool node</text>
+    <text x="505" y="308" font-size="14" text-anchor="middle" fill="#1A1A1A">Runs each tool</text>
+    <text x="505" y="328" font-size="14" text-anchor="middle" fill="#1A1A1A">the model asked for.</text>
+
+    <!-- Tool node back to agent -->
+    <polyline points="505,254 505,170 329,170" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="417" y="160" font-size="14" text-anchor="middle" fill="#1A1A1A">results added to messages</text>
+
+    <!-- Router to answer -->
+    <line x1="195" y1="352" x2="195" y2="408" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="208" y="378" font-size="14" fill="#1A1A1A">no (or step limit hit)</text>
+    <rect x="95" y="412" width="200" height="44" rx="22" fill="#F2F2F2" stroke="#666666" stroke-width="2"/>
+    <text x="195" y="440" font-size="16" text-anchor="middle" fill="#1A1A1A">Final answer</text>
+
+    <text x="40" y="510" font-size="15" fill="#444444">Claude Code is this loop, with many more tools.</text>
+  </g>
+
+  <g id="state" inkscape:groupmode="layer" inkscape:label="State">
+    <rect x="650" y="28" width="280" height="484" rx="10" fill="#FFFFFF" stroke="#009E73" stroke-width="3"/>
+    <text x="790" y="58" font-size="18" font-weight="bold" text-anchor="middle" fill="#1A1A1A">State: the message list</text>
+    <text x="790" y="80" font-size="14" text-anchor="middle" fill="#1A1A1A">Every node reads it and adds to it.</text>
+
+    <rect x="666" y="98" width="248" height="78" rx="8" fill="#F2F2F2" stroke="#666666" stroke-width="1.5"/>
+    <text x="678" y="120" font-size="13" font-weight="bold" fill="#1A1A1A">Human</text>
+    <text x="678" y="142" font-size="13" fill="#1A1A1A">Is acetonitrile flammable?</text>
+
+    <rect x="666" y="188" width="248" height="78" rx="8" fill="#FDF0D5" stroke="#E69F00" stroke-width="1.5"/>
+    <text x="678" y="210" font-size="13" font-weight="bold" fill="#1A1A1A">AI (tool call)</text>
+    <text x="678" y="232" font-size="13" font-family="Menlo, Courier, monospace" fill="#1A1A1A">pubchem_lookup(</text>
+    <text x="694" y="250" font-size="13" font-family="Menlo, Courier, monospace" fill="#1A1A1A">["acetonitrile"])</text>
+
+    <rect x="666" y="278" width="248" height="78" rx="8" fill="#DDEFFA" stroke="#56B4E9" stroke-width="1.5"/>
+    <text x="678" y="300" font-size="13" font-weight="bold" fill="#1A1A1A">Tool result</text>
+    <text x="678" y="322" font-size="13" font-family="Menlo, Courier, monospace" fill="#1A1A1A">{"signal_word": "Danger",</text>
+    <text x="678" y="340" font-size="13" font-family="Menlo, Courier, monospace" fill="#1A1A1A"> "hazards": ["H225", ...]}</text>
+
+    <rect x="666" y="368" width="248" height="78" rx="8" fill="#FDF0D5" stroke="#E69F00" stroke-width="1.5"/>
+    <text x="678" y="390" font-size="13" font-weight="bold" fill="#1A1A1A">AI (answer)</text>
+    <text x="678" y="412" font-size="13" fill="#1A1A1A">Yes. PubChem lists H225:</text>
+    <text x="678" y="430" font-size="13" fill="#1A1A1A">highly flammable liquid.</text>
+
+    <text x="790" y="482" font-size="13" text-anchor="middle" fill="#444444">One trip around the loop</text>
+    <text x="790" y="500" font-size="13" text-anchor="middle" fill="#444444">adds two messages.</text>
+  </g>
+</svg>
