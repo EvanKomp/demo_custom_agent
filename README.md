@@ -23,6 +23,19 @@ Here we cover:
 
 ## Quickstart
 
+### All in VS Code (no terminal)
+
+Run each "Setup" task from the Command Palette (Cmd/Ctrl+Shift+P → **Tasks: Run Task**). A panel shows each task's output; you don't type anything in it.
+
+0. Install Miniconda with its graphical installer (the `.pkg` on macOS, the `.exe` on Windows), then restart VS Code. On Windows, tick **Add Miniconda3 to my PATH** in the installer, or the tasks can't find `conda`.
+1. **Clone:** Command Palette → **Git: Clone**, paste the repo URL, pick a folder, click **Open**. (On a Mac without git, VS Code offers to install it.)
+2. Run task **1. Setup: create or update the conda env** (a few minutes; safe to re-run).
+3. Run task **2. Setup: create .env from .env.example**, then open `.env` in the Explorer and fill in the proxy URL, your LiteLLM key, and a model name. Get a key for your charge code at https://dev-ai.nlr.gov/
+4. Run task **3. Setup: list models my key can use**, then task **4. Setup: test one model call**.
+5. Open a notebook in `notebooks/`, click **Select Kernel**, and choose `agent-seminar`.
+
+### From a terminal
+
 1. Install Miniforge or Miniconda, then create the environment (about 2 minutes):
    ```
    conda env create -f environment.yml
@@ -41,6 +54,7 @@ To follow notebook 00 you also need Claude Code and a Claude account. To follow 
 
 | Path | What it is |
 |---|---|
+| `.vscode/tasks.json` | The no-terminal setup tasks (Tasks: Run Task) |
 | `examples/literature/excerpts.json` | Verbatim excerpts from open-access papers, with citations and licenses |
 | `sandbox/`, `scripts/sandbox.sh` | The clean Claude Code sandbox for notebook 00, you can kind of igore this|
 | `results/` | Tables written by notebook 01 |

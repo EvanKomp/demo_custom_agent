@@ -1,0 +1,46 @@
+{
+  // Seminar setup, no typing in a terminal needed.
+  // Run any of these with Cmd/Ctrl+Shift+P -> "Tasks: Run Task".
+  "version": "2.0.0",
+  // The test tasks call $CONDA_PREFIX/bin/python directly: conda activate/run swap the env into
+  // base's old PATH slot, so another python earlier on PATH (PyMOL, pyenv, ...) would otherwise win.
+  "tasks": [
+    {
+      "label": "1. Setup: create or update the conda env",
+      "detail": "Builds the agent-seminar env from environment.yml (a few minutes). Safe to re-run.",
+      "type": "shell",
+      "command": "conda env update -f environment.yml --prune",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "2. Setup: create .env from .env.example",
+      "detail": "Copies .env.example to .env unless .env already exists. Then open .env and fill it in.",
+      "type": "shell",
+      "command": "if [ -f .env ]; then echo '.env already exists, left it alone.'; else cp .env.example .env && echo 'Created .env. Open it in the Explorer and fill in the values.'; fi",
+      "windows": {
+        "command": "if (Test-Path .env) { Write-Output '.env already exists, left it alone.' } else { Copy-Item .env.example .env; Write-Output 'Created .env. Open it in the Explorer and fill in the values.' }"
+      },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "3. Setup: list models my key can use",
+      "detail": "Runs scripts/test_key.py --list in the agent-seminar env.",
+      "type": "shell",
+      "command": "conda run -n agent-seminar --no-capture-output sh -c '\"$CONDA_PREFIX/bin/python\" scripts/test_key.py --list'",
+      "windows": { "command": "conda run -n agent-seminar --no-capture-output python scripts/test_key.py --list" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "4. Setup: test one model call",
+      "detail": "Runs scripts/test_key.py: one call to LITELLM_MODEL, prints the reply and token counts.",
+      "type": "shell",
+      "command": "conda run -n agent-seminar --no-capture-output sh -c '\"$CONDA_PREFIX/bin/python\" scripts/test_key.py'",
+      "windows": { "command": "conda run -n agent-seminar --no-capture-output python scripts/test_key.py" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    }
+  ]
+}
